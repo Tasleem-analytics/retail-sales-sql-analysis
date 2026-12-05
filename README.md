@@ -41,4 +41,25 @@ The raw files are not included in this repo.
 - 📈 **Sales Growth:** Sales grew strongly in 2017 and then levelled off. Jan to Aug revenue rose from 2.99M in 2017 to 7.22M in 2018. The peak month was Nov 2017.
 - 🌎 **Regional Performance:** Sao Paulo state accounts for 38.3% of revenue. SP, RJ and MG together account for 63.3%.
 - 🛍️ **Category Performance:** No category dominates. The top category (health_beauty) holds 9.3% of revenue, and the top 10 hold 62.4%.
-- 🚚 **Delivery & Reviews:** Review scores fall as delivery gets later: 4.29 on time, 3.59 for 1 to 3 days late, 2.10 for 4 to 7
+- 🚚 **Delivery & Reviews:** Review scores fall as delivery gets later: 4.29 on time, 3.59 for 1 to 3 days late, 2.10 for 4 to 7 days late, 1.70 for 8+ days late. This is an association, not proof of cause.
+- 💳 **Payment & Customer Behaviour:** Credit card is 78.5% of payment value, and only 3.0% of customers ordered more than once.
+
+## 🧹 Data Quality Decisions
+
+- Revenue is SUM(price) on delivered orders. Freight is reported separately.
+- `customer_id` is created per order, so customers are counted with `customer_unique_id` (99,441 IDs, 96,096 real customers).
+- Monthly trends use Jan 2017 to Aug 2018, because the months outside it are sparse or partial.
+- 775 orders have no items (none delivered), 8 delivered orders have no delivery date, and 610 products have no category (labelled unknown).
+- Payments match items plus freight within 0.02% for delivered orders.
+
+📄 Full details: `docs/cleaning_notes.md`
+
+## ⚠️ Limitations
+
+- No cost data, so no profit analysis.
+- The data covers 2016 to 2018 only.
+- Findings show association, not cause.
+
+
+```
+
